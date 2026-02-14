@@ -1,0 +1,35 @@
+@model IEnumerable<TP1_2_3_4.Models.Movie>
+@{
+    ViewData["Title"] = ViewBag.Title ?? "Résultats LINQ";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<a asp-action="Index" class="btn btn-secondary mb-3">Retour aux requêtes</a>
+
+<div class="row">
+    @foreach (var movie in Model)
+    {
+        <div class="col-md-4 mb-3">
+            <div class="card">
+                @if (!string.IsNullOrEmpty(movie.ImagePath))
+                {
+                    <img src="@movie.ImagePath" class="card-img-top" alt="@movie.Name" style="height: 200px; object-fit: cover;" />
+                }
+                <div class="card-body">
+                    <h5 class="card-title">@movie.Name</h5>
+                    <p class="card-text">
+                        <span class="badge bg-primary">@movie.Genre?.Name</span><br />
+                        <strong>@movie.Price.ToString("C")</strong><br />
+                        <small class="text-muted">@movie.ReleaseDate.ToString("yyyy")</small>
+                    </p>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">Aucun résultat trouvé.</div>
+}

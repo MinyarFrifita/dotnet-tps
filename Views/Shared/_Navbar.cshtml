@@ -1,0 +1,41 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+        <a class="navbar-brand" asp-controller="Home" asp-action="Index">
+            🎬 Gestion de Films
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav me-auto">
+                <li class="nav-item">
+                    <a class="nav-link" asp-controller="Home" asp-action="Index">Accueil</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" asp-controller="Movies" asp-action="Index">Films</a>
+                </li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="linqDropdown" role="button" data-bs-toggle="dropdown">
+                        Requêtes LINQ
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" asp-controller="Linq" asp-action="OrderedByName">Triés par nom</a></li>
+                        <li><a class="dropdown-item" asp-controller="Linq" asp-action="OrderedByPriceDesc">Triés par prix</a></li>
+                        <li><a class="dropdown-item" asp-controller="Linq" asp-action="ByGenre">Par genre</a></li>
+                        <li><a class="dropdown-item" asp-controller="Linq" asp-action="Top5Expensive">Top 5 chers</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item" asp-controller="Linq" asp-action="CountByGenre">Comptage par genre</a></li>
+                        <li><a class="dropdown-item" asp-controller="Linq" asp-action="AveragePrice">Prix moyen</a></li>
+                        <li><a class="dropdown-item" asp-controller="Linq" asp-action="GroupedByGenre">Groupés par genre</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" asp-controller="Home" asp-action="About">À propos</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" asp-controller="Home" asp-action="Contact">Contact</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>

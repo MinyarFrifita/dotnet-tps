@@ -1,0 +1,66 @@
+[
+  {
+    "Id": 1,
+    "Name": "The Shawshank Redemption",
+    "DateAjoutMovie": "1994-09-23",
+    "Stock": 15,
+    "GenreId": 1,
+    "ImageFile": "shawshank.jpg"
+  },
+  {
+    "Id": 2,
+    "Name": "The Godfather",
+    "DateAjoutMovie": "1972-03-24",
+    "Stock": 8,
+    "GenreId": 2,
+    "ImageFile": "godfather.jpg"
+  },
+  {
+    "Id": 3,
+    "Name": "The Dark Knight",
+    "DateAjoutMovie": "2008-07-18",
+    "Stock": 20,
+    "GenreId": 3,
+    "ImageFile": "darkknight.jpg"
+  },
+  {
+    "Id": 4,
+    "Name": "Pulp Fiction",
+    "DateAjoutMovie": "1994-10-14",
+    "Stock": 12,
+    "GenreId": 2,
+    "ImageFile": "pulpfiction.jpg"
+  },
+  {
+    "Id": 5,
+    "Name": "Forrest Gump",
+    "DateAjoutMovie": "1994-07-06",
+    "Stock": 0,
+    "GenreId": 1,
+    "ImageFile": "forrestgump.jpg"
+  },
+  {
+    "Id": 6,
+    "Name": "Inception",
+    "DateAjoutMovie": "2010-07-16",
+    "Stock": 18,
+    "GenreId": 4,
+    "ImageFile": "inception.jpg"
+  },
+  {
+    "Id": 7,
+    "Name": "The Matrix",
+    "DateAjoutMovie": "1999-03-31",
+    "Stock": 10,
+    "GenreId": 4,
+    "ImageFile": "matrix.jpg"
+  },
+  {
+    "Id": 8,
+    "Name": "Goodfellas",
+    "DateAjoutMovie": "1990-09-19",
+    "Stock": 6,
+    "GenreId": 2,
+    "ImageFile": "goodfellas.jpg"
+  }
+]

@@ -1,0 +1,72 @@
+@model IEnumerable<TP1_2_3_4.Models.Movie>
+@{
+    ViewData["Title"] = "Accueil";
+}
+
+<div class="text-center mb-5">
+    <h1 class="display-4">Bienvenue dans l'application de gestion de films</h1>
+    <p class="lead">Gérez votre collection de films avec facilité</p>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-4">
+        <div class="card text-center">
+            <div class="card-body">
+                <h5 class="card-title">📚 Total des Films</h5>
+                <p class="card-text display-6">@Model.Count()</p>
+                <a asp-controller="Movies" asp-action="Index" class="btn btn-primary">Voir tous les films</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-center">
+            <div class="card-body">
+                <h5 class="card-title">➕ Ajouter un Film</h5>
+                <p class="card-text">Ajoutez un nouveau film à votre collection</p>
+                <a asp-controller="Movies" asp-action="Create" class="btn btn-success">Créer un film</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-center">
+            <div class="card-body">
+                <h5 class="card-title">🔍 Requêtes LINQ</h5>
+                <p class="card-text">Explorez les données avec LINQ</p>
+                <a asp-controller="Linq" asp-action="Index" class="btn btn-info">Voir les requêtes</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <h3 class="mb-3">Derniers films ajoutés</h3>
+        <div class="row">
+            @foreach (var movie in Model.Take(6))
+            {
+                <div class="col-md-4 mb-3">
+                    <div class="card h-100">
+                        @if (!string.IsNullOrEmpty(movie.ImagePath))
+                        {
+                            <img src="@movie.ImagePath" class="card-img-top" alt="@movie.Name" style="height: 200px; object-fit: cover;">
+                        }
+                        else
+                        {
+                            <div class="card-img-top bg-secondary d-flex align-items-center justify-content-center" style="height: 200px;">
+                                <span class="text-white">Pas d'image</span>
+                            </div>
+                        }
+                        <div class="card-body">
+                            <h5 class="card-title">@movie.Name</h5>
+                            <p class="card-text">
+                                <small class="text-muted">@movie.Genre?.Name</small><br />
+                                <strong>@movie.Price.ToString("C")</strong>
+                            </p>
+                            <a asp-controller="Movies" asp-action="Details" asp-route-id="@movie.Id" class="btn btn-sm btn-outline-primary">Détails</a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>

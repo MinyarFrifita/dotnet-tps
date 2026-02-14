@@ -1,0 +1,15 @@
+@{
+    ViewData["Title"] = "Prix moyen des films";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<a asp-action="Index" class="btn btn-secondary mb-3">Retour aux requêtes</a>
+
+<div class="card text-center">
+    <div class="card-body">
+        <h2 class="card-title">Prix moyen</h2>
+        <p class="display-3 text-success">@ViewBag.AveragePrice.ToString("C")</p>
+        <p class="card-text">Calculé sur l'ensemble de la collection</p>
+    </div>
+</div>

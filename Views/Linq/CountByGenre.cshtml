@@ -1,0 +1,41 @@
+@model Dictionary<string, int>
+@{
+    ViewData["Title"] = "Nombre de films par genre";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<a asp-action="Index" class="btn btn-secondary mb-3">Retour aux requêtes</a>
+
+<div class="row">
+    <div class="col-md-8">
+        <table class="table table-striped">
+            <thead class="table-dark">
+                <tr>
+                    <th>Genre</th>
+                    <th>Nombre de films</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model.OrderByDescending(x => x.Value))
+                {
+                    <tr>
+                        <td>@item.Key</td>
+                        <td><span class="badge bg-primary">@item.Value</span></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Statistiques</h5>
+                <p class="card-text">
+                    <strong>Total genres:</strong> @Model.Count<br />
+                    <strong>Total films:</strong> @Model.Sum(x => x.Value)
+                </p>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,88 @@
+@{
+    ViewData["Title"] = "Requêtes LINQ";
+}
+
+<h1>@ViewData["Title"]</h1>
+<p class="lead">Explorez les différentes requêtes LINQ disponibles</p>
+
+<div class="row mt-4">
+    <div class="col-md-6 mb-3">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">📝 Films triés par nom</h5>
+                <p class="card-text">Affiche tous les films triés par ordre alphabétique</p>
+                <a asp-action="OrderedByName" class="btn btn-primary">Voir</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 mb-3">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">💰 Films triés par prix</h5>
+                <p class="card-text">Affiche les films du plus cher au moins cher</p>
+                <a asp-action="OrderedByPriceDesc" class="btn btn-primary">Voir</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 mb-3">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">🎭 Films par genre</h5>
+                <p class="card-text">Filtre les films selon un genre spécifique</p>
+                <a asp-action="ByGenre" asp-route-genre="Action" class="btn btn-primary">Voir Action</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 mb-3">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">📅 Films récents</h5>
+                <p class="card-text">Films sortis après l'année 2000</p>
+                <a asp-action="ReleasedAfter" class="btn btn-primary">Voir</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 mb-3">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">🏆 Top 5 films chers</h5>
+                <p class="card-text">Les 5 films les plus chers</p>
+                <a asp-action="Top5Expensive" class="btn btn-primary">Voir</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 mb-3">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">📊 Comptage par genre</h5>
+                <p class="card-text">Nombre de films par genre</p>
+                <a asp-action="CountByGenre" class="btn btn-primary">Voir</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 mb-3">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">🧮 Prix moyen</h5>
+                <p class="card-text">Calcul du prix moyen de tous les films</p>
+                <a asp-action="AveragePrice" class="btn btn-primary">Voir</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 mb-3">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">📑 Films groupés</h5>
+                <p class="card-text">Films regroupés par genre</p>
+                <a asp-action="GroupedByGenre" class="btn btn-primary">Voir</a>
+            </div>
+        </div>
+    </div>
+</div>
